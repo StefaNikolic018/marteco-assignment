@@ -1,0 +1,26 @@
+{
+  "name": "high-volume-activity-explorer-starter",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": ">=23.10.0"
+  },
+  "scripts": {
+    "seed": "node scripts/seed-activities.mjs",
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "next": "15.5.18",
+    "react": "^19.2.3",
+    "react-dom": "^19.2.3"
+  },
+  "devDependencies": {
+    "@types/node": "^20.17.10",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "typescript": "^5"
+  }
+}
