@@ -7,3 +7,4 @@ dist
 !next-env.d.ts
 data/*.sqlite
 data/*.sqlite-*
+notes/
