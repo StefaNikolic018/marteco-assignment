@@ -74,10 +74,13 @@ database.exec(`
 
   CREATE INDEX idx_activities_timestamp ON activities(timestamp_ms DESC);
   CREATE INDEX idx_activities_duration ON activities(duration_ms);
+  CREATE INDEX idx_activities_duration_timestamp
+    ON activities(duration_ms DESC, timestamp_ms DESC);
   CREATE INDEX idx_activities_category_severity_timestamp
     ON activities(category, severity, timestamp_ms DESC);
   CREATE INDEX idx_activities_severity_timestamp
     ON activities(severity, timestamp_ms DESC);
+  CREATE INDEX idx_activities_user_id ON activities(user_id);
 `);
 
 const insert = database.prepare(`
