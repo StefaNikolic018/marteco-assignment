@@ -7,20 +7,26 @@
   },
   "scripts": {
     "seed": "node scripts/seed-activities.mjs",
+    "benchmark": "tsx scripts/benchmark-activities.ts",
+    "benchmark:250k": "tsx scripts/benchmark-activities.ts --db ./data/activities-250k.sqlite",
+    "benchmark:500k": "tsx scripts/benchmark-activities.ts --db ./data/activities-500k.sqlite",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test tests/activity-search-params.test.ts tests/activity-queries.test.ts"
   },
   "dependencies": {
     "next": "15.5.18",
     "react": "^19.2.3",
-    "react-dom": "^19.2.3"
+    "react-dom": "^19.2.3",
+    "server-only": "^0.0.1"
   },
   "devDependencies": {
     "@types/node": "^20.17.10",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "tsx": "^4.20.6",
     "typescript": "^5"
   }
 }
