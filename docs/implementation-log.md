@@ -61,3 +61,4 @@ This document summarizes the main milestones behind the final submission.
 
 - Final repository cleanup, commit grouping, and submission-oriented documentation were prepared on `2026-07-18`.
 - The repository was structured so the final push can present the work as a small set of coherent commits instead of one large mixed diff.
+- Added the final `250000`- row browser screenshots under `docs/measurment-results/` and linked them from the performance notes.

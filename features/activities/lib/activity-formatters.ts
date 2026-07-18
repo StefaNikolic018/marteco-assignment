@@ -5,8 +5,19 @@ import {
 import type { ActivityStats } from "@/features/activities/server/types";
 import type { ActivityCategory, ActivitySeverity } from "@/types/activity";
 
+const ACTIVITY_TIMESTAMP_FORMATTER = new Intl.DateTimeFormat("en-GB", {
+  year: "numeric",
+  month: "short",
+  day: "2-digit",
+  hour: "2-digit",
+  minute: "2-digit",
+  second: "2-digit",
+  hour12: false,
+  timeZone: "UTC",
+});
+
 export function formatActivityTimestamp(timestamp: string) {
-  return new Date(timestamp).toLocaleString();
+  return `${ACTIVITY_TIMESTAMP_FORMATTER.format(new Date(timestamp))} UTC`;
 }
 
 export function formatActivityCategory(category: ActivityCategory) {

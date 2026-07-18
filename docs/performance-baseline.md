@@ -13,16 +13,23 @@ This document keeps the supporting measurement notes behind the final README sum
 ### 100k baseline
 
 - Network baseline:
-  ![Network baseline at 100k rows](../measurment-results/first-measurment-network-100k.png)
+  ![Network baseline at 100k rows](./measurment-results/first-measurment-network-100k.png)
 - Performance baseline:
-  ![Performance baseline at 100k rows](../measurment-results/first-measurment-performance-100k.png)
+  ![Performance baseline at 100k rows](./measurment-results/first-measurment-performance-100k.png)
 
 ### 100k after the server-side refactor
 
 - Network after the server-side list refactor:
-  ![Network measurement after the server-side list refactor](../measurment-results/server-measurment-network-100k.png)
+  ![Network measurement after the server-side list refactor](./measurment-results/server-measurment-network-100k.png)
 - Performance after the server-side list refactor:
-  ![Performance measurement after the server-side list refactor](../measurment-results/server-measurment-performance-100k.png)
+  ![Performance measurement after the server-side list refactor](./measurment-results/server-measurment-performance-100k.png)
+
+### 250k follow-up validation
+
+- Network validation at 250k rows:
+  ![Network validation at 250k rows](./measurment-results/final-measurment-network-250k.png)
+- Performance validation at 250k rows:
+  ![Performance validation at 250k rows](./measurment-results/final-measurment-performance-250k.png)
 
 ## Baseline Findings at 100k
 
@@ -58,7 +65,17 @@ Follow-up validation used a dedicated SQLite file:
 - seed time: `10.4 s`
 - database size: `131,698,688 bytes` (`~125.6 MB`)
 
-Reference timings:
+Browser validation from the added screenshots:
+
+- request duration: `6.58 s`
+- waiting for server response: `5.18 s`
+- content download: `1.38 s`
+- transferred size shown in DevTools: `3.0 MB`
+- resources shown in DevTools: `9.7 MB`
+- LCP: `1.72 s`
+- CLS: `0`
+
+Reference request timings:
 
 - initial local production request to `/activity`: `1768.67 ms`
 - follow-up local production request to `/activity`: `1918.53 ms`

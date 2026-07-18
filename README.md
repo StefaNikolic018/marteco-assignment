@@ -2,6 +2,24 @@
 
 Optimized submission for the provided Next.js assignment focused on large-result-set handling, server/client boundaries, and measurable performance improvements.
 
+## Outcome
+
+Validated datasets:
+
+- `100000` rows for the main before/after comparison
+- `250000` rows for follow-up scaling validation
+
+Key outcome:
+
+- reduced the initial 100k browser request from `2.72 s` and `43,533 kB` transferred to `469.50 ms` and `1.0 MB`
+- reduced LCP at 100k from `43.42 s` to `0.68 s`
+- confirmed the server-driven flow still stays usable at 250k, with a recorded `1.72 s` local LCP and dedicated 250k browser screenshots
+
+Detailed measurements and screenshots:
+
+- [`docs/performance-baseline.md`](docs/performance-baseline.md)
+- screenshot assets: [`docs/measurment-results/`](docs/measurment-results)
+
 ## Goal
 
 The goal of this submission was to keep the existing functionality intact while fixing the biggest performance issues in a large-data Next.js screen.
@@ -14,11 +32,6 @@ Concretely, that meant:
 - measure the changes before and after the refactor
 
 ## Quick Start
-
-Tested datasets:
-
-- baseline: `100000` rows
-- follow-up validation: `250000` rows
 
 Requirements:
 
@@ -257,10 +270,14 @@ Raw notes and screenshots:
 - move from offset pagination to cursor pagination for larger or more active datasets
 - add full-text search support for `message`
 - add integration or smoke E2E coverage for the main `/activity` flow
-- add trend buckets by hour or day as an optional server-rendered chart
-- add a small RAG-based investigation assistant that can answer questions such as "show similar critical payment incidents and summarize the common pattern" by retrieving matching historical activities and related operational notes
-- add a formatted PDF export for a selected activity so support, operations, or compliance teams can share incident details outside the app
 - move to managed PostgreSQL for a production version
 - introduce migrations and typed schema management with some ORM
 - formalize backup, restore, and recovery procedures for a hosted database
+- add a consistent env-file strategy for both the Next.js app runtime and local seed/benchmark scripts
 - add a minimal GitHub Actions pipeline for `test`, `typecheck`, and `build`, plus protected production deployment and basic security checks
+
+## Features I Would Add With More Time
+
+- add trend buckets by hour or day as an optional server-rendered chart
+- add a small RAG-based investigation assistant that can answer questions such as "show similar critical payment incidents and summarize the common pattern" by retrieving matching historical activities and related operational notes
+- add a formatted PDF export for a selected activity so support, operations, or compliance teams can share incident details outside the app
